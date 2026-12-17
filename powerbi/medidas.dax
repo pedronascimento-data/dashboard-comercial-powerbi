@@ -1,0 +1,19 @@
+-- Medidas para uma tabela importada com o nome Comercial.
+-- Grão: competência (mês) x representante. Valores em BRL.
+Meta = SUM(Comercial[meta])
+
+Faturamento Bruto = SUM(Comercial[bruto])
+
+Devoluções = SUM(Comercial[devolucoes])
+
+Faturamento Líquido = [Faturamento Bruto] - [Devoluções]
+
+Atingimento da Meta = DIVIDE([Faturamento Líquido], [Meta])
+
+Saldo para Meta = MAX(0, [Meta] - [Faturamento Líquido])
+
+Pedidos = SUM(Comercial[pedidos])
+
+Ticket Médio = DIVIDE([Faturamento Líquido], [Pedidos])
+
+Taxa de Devolução = DIVIDE([Devoluções], [Faturamento Bruto])
