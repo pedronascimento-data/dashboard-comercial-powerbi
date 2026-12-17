@@ -1,63 +1,47 @@
 # Dashboard Comercial — Power BI
 
-Projeto de portfólio em desenvolvimento para construção de um **dashboard comercial no Power BI**, com foco em transformar dados de vendas em indicadores úteis para acompanhamento gerencial.
+Mini-case de inteligência comercial para acompanhar o desempenho de uma equipe de vendas frente às metas mensais. Os dados são **inteiramente fictícios** e não representam qualquer empresa real.
 
-> **Status:** em desenvolvimento. O repositório ainda está sendo estruturado e os arquivos do dashboard serão adicionados nas próximas etapas.
+## Perguntas de negócio
 
-## Objetivo
+- A equipe atingiu a meta de faturamento líquido?
+- Quais representantes e competências exigem atenção?
+- Como devoluções e ticket médio afetam a leitura do desempenho?
 
-Criar uma solução de BI capaz de acompanhar indicadores comerciais e facilitar análises por período, produto, cliente e equipe de vendas.
+## Evidências disponíveis
 
-## Indicadores planejados
+| Artefato | Finalidade |
+|---|---|
+| [Base sintética](dados/comercial_mensal.csv) | 12 registros: quatro representantes em três meses |
+| [Medidas DAX](powerbi/medidas.dax) | Nove indicadores comerciais |
+| [Validação reproduzível](testes/validar.py) | Conferência de chaves, integridade e totais com Python |
 
-- Faturamento
-- Quantidade vendida
-- Ticket médio
-- Evolução mensal
-- Participação por categoria/produto
-- Desempenho de vendedores
-- Ranking de clientes
-- Comparação com metas
+## Resultados de referência
 
-## Etapas do projeto
+Valores obtidos da agregação da base sintética completa:
 
-- [ ] Preparação e limpeza dos dados
-- [ ] Modelagem no Power BI
-- [ ] Criação de tabela calendário
-- [ ] Medidas DAX
-- [ ] Construção das páginas do dashboard
-- [ ] Validação dos indicadores
-- [ ] Documentação das principais medidas
-- [ ] Inclusão de imagens do resultado final
+| Indicador | Resultado |
+|---|---:|
+| Meta | R$ 809.000,00 |
+| Faturamento bruto | R$ 862.500,00 |
+| Devoluções | R$ 19.500,00 |
+| Faturamento líquido | R$ 843.000,00 |
+| Atingimento | 104,20% |
+| Pedidos | 843 |
+| Ticket médio | R$ 1.000,00 |
 
-## Tecnologias
+## Como reproduzir no Power BI Desktop
 
-- Power BI
-- Power Query
-- DAX
-- Excel/CSV
-- Modelagem de Dados
+1. Importe o CSV e nomeie a tabela `Comercial`.
+2. Defina `competencia` e `representante` como texto; os demais campos como número inteiro (valores monetários em BRL).
+3. Crie individualmente as medidas do arquivo DAX. Formate atingimento e taxa de devolução como percentual e valores financeiros como moeda.
+4. Configure cartões para líquido, meta, atingimento e ticket; use competências no eixo de tendência e representantes como eixo de comparação.
+5. Compare os resultados totais com a tabela acima; execute a validação de referência com `python testes/validar.py`.
 
-## Estrutura planejada
+O grão é **um registro por representante e mês**. Assim, os valores e as contagens de pedidos são aditivos. Não há dados transacionais nem clientes individuais nesta base.
 
-```text
-dashboard-comercial-powerbi/
-├── README.md
-├── dashboard/
-├── dados/
-├── imagens/
-└── docs/
-```
+## Status
 
-## Competências que o projeto pretende demonstrar
+Base sintética, regras de negócio, medidas propostas e script de conferência disponíveis. A montagem e validação do relatório no Power BI Desktop ainda são pendentes; não há arquivo PBIX nem dashboard publicado.
 
-- Tratamento de dados com Power Query
-- Modelagem e relacionamento de tabelas
-- Criação de medidas DAX
-- Construção de KPIs
-- Design de dashboard orientado a negócio
-- Validação de números entre fonte, modelo e relatório
-
----
-
-Projeto de portfólio desenvolvido por **Pedro Nascimento**.
+Para um case mais completo, consulte [Atlas Distribuidora Analytics](https://github.com/pedronascimento-data/atlas-distribuidora-analytics).
